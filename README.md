@@ -12,6 +12,35 @@ It stands on what exists: [nikic/php-parser](https://github.com/nikic/PHP-Parser
 [phpdocumentor/reflection-docblock](https://github.com/phpDocumentor/ReflectionDocBlock) the PHPDoc.
 What is `@internal`, private or protected, or under Tests, vendor, docker, docs, is left out.
 
+## Installation and a first use
+
+```sh
+composer require omnidocs/php
+```
+
+It needs PHP 8.2 and no outside tool: the sources are parsed, never loaded nor run; no network, no
+account. A first reference, of omnisense/omnidocs itself, installed with it:
+
+```php
+require __DIR__.'/vendor/autoload.php';
+
+use Omnidocs\Model\Version;
+use Omnidocs\Php\PhpSourceFactory;
+
+$source = (new PhpSourceFactory())->create(['root' => __DIR__.'/vendor/omnisense/omnidocs', 'title' => 'API reference']);
+$version = new Version('1.x', $source);
+foreach ($version->pages() as $node) {
+    echo $node->title, "\n";
+}
+echo count($version->symbols()), " API entries\n";
+```
+
+Its tests (`composer install` then `vendor/bin/phpunit` in a checkout, or every package at once in
+[omnidocs' Docker harness](https://github.com/glitchr-omnisense/omnidocs/blob/1.x/docs/harness.md))
+read omnisense/omnidocs' own sources; nothing else is needed.
+
+The options:
+
 ```php
 $api = (new Omnidocs\Php\PhpSourceFactory())->create(['root' => 'vendor/omnisense/omnidrive', 'title' => 'API reference']);
 ```

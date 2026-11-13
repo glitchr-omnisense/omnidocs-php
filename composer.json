@@ -9,11 +9,11 @@
     "require": {
         "php": ">=8.2",
         "nikic/php-parser": "^5.0",
-        "omnisense/omnidocs": "^1.0@dev",
+        "omnisense/omnidocs": "^1.0",
         "phpdocumentor/reflection-docblock": "^5.4"
     },
     "require-dev": {
-        "omnisense/contracts": "^1.0@dev",
+        "omnisense/contracts": "^1.0",
         "phpunit/phpunit": "^11.0"
     },
     "autoload": {
